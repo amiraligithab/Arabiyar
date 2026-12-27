@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#113f39">
+<meta name="description" content="بازی آموزشی زبان عربی برای پایه‌های هفتم، هشتم و نهم؛ آزمون چهارگزینه‌ای، ترجمه و آموزش تصویری.">
+<title>عربی‌یار | بازی آموزش عربی</title>
+<style>
+:root{
+ --forest:#113f39;--forest-2:#1b5b50;--jade:#2a8170;--mint:#dcefe8;--mint-2:#eff7f3;
+ --gold:#f4bf56;--gold-2:#fff3d5;--paper:#f2f7f5;--white:#fff;--ink:#173530;
+ --muted:#526c66;--line:#d8e5e0;--red:#a5483e;--red-soft:#fff0ec;--green:#236a49;
+ --shadow:0 18px 48px rgba(17,63,57,.10),0 2px 8px rgba(17,63,57,.06);
+ --r-lg:28px;--r-md:20px;--r-sm:13px;
+ --text:clamp(15px,1.2vw,17px);--title:clamp(31px,5vw,54px);--h2:clamp(24px,3vw,32px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,"Noto Sans Arabic",sans-serif;font-size:var(--text);line-height:1.85;min-height:100vh}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:24px 0 26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--forest);text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--forest);color:var(--gold);font-size:29px;font-weight:900;box-shadow:0 7px 18px #113f3926}
+.brand strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.3px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.top-tag{border:1px solid var(--line);border-radius:99px;background:#ffffffb8;color:var(--muted);padding:7px 13px;font-size:12px;font-weight:700}
+.screen{animation:appear .24s ease-out}
+[hidden]{display:none!important}
+@keyframes appear{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:24px;align-items:center;min-height:260px;padding:clamp(24px,5vw,52px);border-radius:var(--r-lg);color:white;background:radial-gradient(circle at 83% 22%,#2a8170 0,#1d6659 28%,transparent 29%),linear-gradient(128deg,#0e3933,#174d44 68%,#236d5d);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #b8e5d52c;border-radius:50%;inset:auto -74px -135px auto;box-shadow:0 0 0 23px #b8e5d512,0 0 0 48px #b8e5d50b}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#d9f1e8;background:#ffffff12;border:1px solid #ffffff26;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{font-size:var(--title);line-height:1.2;letter-spacing:-1.5px;margin:18px 0 10px;color:white}
+.hero-copy p{margin:0;color:#e0eee9;max-width:48ch;font-size:16px;line-height:1.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+.btn{border:0;border-radius:var(--r-sm);padding:11px 17px;font-weight:800;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--gold);color:#293a2e;box-shadow:0 6px 15px #090f0d2c}
+.btn-light{background:#ffffff18;border:1px solid #ffffff50;color:#fff}
+.btn-green{background:var(--forest);color:#fff}
+.btn-outline{border:1px solid var(--line);background:#fff;color:var(--forest)}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.hero-art{justify-self:center;width:min(245px,100%);aspect-ratio:1;display:grid;place-items:center}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 18px 24px #08171455)}
+.grade-panel{margin-top:25px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px}
+.section-title h2{margin:0;color:var(--forest);font-size:var(--h2);line-height:1.4}
+.section-title p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.grade-card{position:relative;text-align:right;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;min-height:120px;color:var(--ink);box-shadow:0 4px 16px #113f3907;transition:.18s}
+.grade-card:hover{transform:translateY(-3px);border-color:#8ab7a8;box-shadow:var(--shadow)}
+.grade-num{display:block;font-size:27px;line-height:1.2;font-weight:900;color:var(--forest)}
+.grade-sub{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.grade-arrow{position:absolute;left:17px;top:18px;color:var(--jade);font-size:22px}
+.creator{display:flex;justify-content:center;color:var(--muted);font-size:12px;padding:22px 4px 0}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:14px 0 22px}
+.page-head h1{color:var(--forest);font-size:var(--h2);letter-spacing:-.5px;margin:0}
+.page-head p{color:var(--muted);font-size:14px;margin:4px 0 0}
+.back{border:1px solid var(--line);background:#fff;color:var(--forest);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;white-space:nowrap}
+.home-banner{position:relative;overflow:hidden;background:var(--forest);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,4vw,36px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.home-banner:after{content:"ع";position:absolute;left:25px;top:-45px;font-size:180px;color:#ffffff0d;font-weight:900;line-height:1}
+.home-banner>*{position:relative;z-index:1}
+.home-banner h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px;letter-spacing:-1px}
+.home-banner p{margin:0;color:#dbece6}
+.grade-chip{background:#ffffff16;border:1px solid #ffffff35;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap}
+.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.path-card{display:flex;gap:16px;align-items:flex-start;text-align:right;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px;color:var(--ink);box-shadow:0 4px 16px #113f3908;transition:.18s}
+.path-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#9ec8b9}
+.path-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:17px;font-size:25px;background:var(--mint);color:var(--forest)}
+.path-card:nth-child(2) .path-icon{background:var(--gold-2)}
+.path-card h2{font-size:19px;color:var(--forest);margin:0 0 4px}
+.path-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.8}
+.path-card .go{margin-right:auto;color:var(--jade);font-size:22px;align-self:center}
+.note{margin-top:18px;padding:13px 16px;border-right:4px solid var(--gold);background:#fff;border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--muted);font-size:13px}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.level-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:21px;text-align:right;color:var(--ink);transition:.18s;min-height:155px}
+.level-card:hover{border-color:var(--jade);transform:translateY(-3px);box-shadow:var(--shadow)}
+.level-card b{display:block;color:var(--forest);font-size:19px}
+.level-card span{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.level-card em{font-style:normal;display:inline-grid;place-items:center;width:36px;height:36px;margin-bottom:10px;border-radius:12px;background:var(--mint);color:var(--forest);font-weight:900}
+.video-intro{background:var(--mint-2);border:1px solid var(--line);border-radius:var(--r-md);padding:17px 20px;margin-bottom:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.video-intro strong{color:var(--forest)}.video-intro p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.lesson-count{color:var(--forest);font-weight:900;white-space:nowrap}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.lesson-no{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:var(--forest);color:var(--gold);font-weight:900}
+.lesson h3{margin:0;color:var(--ink);font-size:15px}.lesson small{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+.sources{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.source{display:flex;justify-content:center;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:800;border-radius:10px;padding:8px 6px;border:1px solid var(--line);transition:.16s}
+.source:hover{transform:translateY(-1px);box-shadow:0 5px 14px #113f3915}
+.source.yt{color:#9b4137;background:#fff2ef;border-color:#f0d8d2}.source.ap{color:var(--forest);background:var(--mint-2);border-color:#d1e8dc}
+.caption{margin:15px 0 0;color:var(--muted);font-size:12px}
+.quiz-shell{max-width:760px;margin:0 auto}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin-bottom:10px}
+.quiz-meta strong{color:var(--forest)}
+.progress{width:100%;height:9px;background:#dce8e3;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--jade),var(--gold));border-radius:99px;transition:width .25s}
+.question-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(19px,4vw,32px);box-shadow:var(--shadow)}
+.kind-tag{display:inline-flex;background:var(--mint-2);color:var(--forest);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:900}
+.question-text{font-size:clamp(18px,2.7vw,24px);line-height:1.8;margin:15px 0 8px;font-weight:800;color:var(--ink)}
+.arabic-line{direction:rtl;text-align:center;border-radius:16px;background:#f3f7f5;color:var(--forest);padding:16px 12px;font-size:clamp(21px,3vw,28px);font-weight:800;margin:14px 0 18px;line-height:1.9}
+.visual{display:grid;place-items:center;min-height:142px;border-radius:20px;margin:14px 0;background:linear-gradient(135deg,#e7f3ee,#f8fbf9);font-size:64px;border:1px dashed #a9cbbd}
+.choices{display:grid;gap:9px}
+.choice{width:100%;text-align:right;border:1px solid var(--line);background:#f8faf9;color:var(--ink);border-radius:13px;padding:12px 15px;transition:.14s}
+.choice:hover:not(:disabled){border-color:var(--jade);background:#f0f8f4}
+.choice.correct{background:#e7f5eb;border-color:#79b48b;color:#1c5739;font-weight:800}
+.choice.wrong{background:var(--red-soft);border-color:#d89b90;color:#873e34;font-weight:800}
+.choice:disabled{cursor:default}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--mint-2);color:var(--forest);font-size:13px}
+.quiz-controls{display:flex;justify-content:space-between;gap:12px;margin-top:17px}
+.result{max-width:650px;margin:auto;text-align:center;background:var(--forest);color:#fff;border-radius:var(--r-lg);padding:34px 24px;box-shadow:var(--shadow)}
+.result-mark{font-size:49px}.result h2{font-size:29px;margin:7px 0}.score{font-size:42px;font-weight:900;color:var(--gold);line-height:1.4}.result p{margin:7px auto 20px;color:#e4f0eb;max-width:45ch}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:9px 14px;border-radius:99px;font-size:12px;box-shadow:var(--shadow);z-index:5}
+@media(max-width:720px){.app{width:min(100% - 24px,600px);padding-top:14px}.hero{grid-template-columns:1fr;min-height:0;padding:25px}.hero-art{display:none}.hero-copy p{font-size:14px}.grade-panel{grid-template-columns:1fr}.grade-grid{gap:9px}.grade-card{padding:15px 13px;min-height:105px}.grade-num{font-size:23px}.grade-sub{font-size:11px}.path-grid{grid-template-columns:1fr}.level-grid{grid-template-columns:1fr}.level-card{min-height:0}.lesson-grid{grid-template-columns:1fr}.home-banner{padding:22px}.page-head{margin-top:5px}.top-tag{font-size:10px;padding:5px 9px}}
+@media(max-width:410px){.brand-mark{width:40px;height:40px}.brand strong{font-size:17px}.top-tag{display:none}.grade-card{padding:14px 10px}.grade-sub{line-height:1.5}.quiz-controls .btn{padding:10px 12px}.video-intro{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff}.topbar,.creator,.back,.btn,.sources,.path-card,.grade-card,.level-card,.quiz-controls{display:none!important}.app{width:100%;padding:0}.screen[hidden]{display:none!important}.hero,.home-banner,.result{box-shadow:none;print-color-adjust:exact}}
+@page{size:A4;margin:14mm}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <a class="brand" href="#" aria-label="عربی‌یار، خانه" onclick="event.preventDefault();goHome()">
+  <span class="brand-mark" aria-hidden="true">ع</span><span><strong>عَرَبی‌یار</strong><small>بازیِ عربی برای سه پایه</small></span>
+ </a>
+ <span class="top-tag">هفتم · هشتم · نهم</span>
+</header>
+<main>
+<section class="screen" id="gradeScreen" aria-labelledby="welcomeTitle">
+ <div class="hero">
+  <div class="hero-copy">
+   <span class="kicker"><i></i> از واژه تا جمله؛ با بازی یاد بگیر</span>
+   <h1 id="welcomeTitle">عربی را<br>بازی‌وار یاد بگیر.</h1>
+   <p>پایه‌ات را انتخاب کن؛ بعد برو سراغ فیلم‌های آموزشی فارسی یا چالش‌های کوتاهِ ترجمه، واژه و دستور.</p>
+   <div class="hero-actions"><button class="btn btn-primary" onclick="document.getElementById('gradeChoices').scrollIntoView({behavior:'smooth',block:'center'})">انتخاب پایه ↓</button><span class="btn btn-light" aria-label="محتوای کتاب‌های عربی پایه‌های هفتم تا نهم">بر پایهٔ کتاب‌های درسی</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 240 240" role="img" aria-label="کتاب باز با حروف عربی">
+    <path d="M35 64 Q75 45 118 67 L118 191 Q75 168 35 187Z" fill="#fff8e5" stroke="#f4bf56" stroke-width="5"/>
+    <path d="M122 67 Q164 45 205 64 L205 187 Q164 168 122 191Z" fill="#f6fbf8" stroke="#9bd3bf" stroke-width="5"/>
+    <path d="M120 68V190" stroke="#2a8170" stroke-width="5"/>
+    <path d="M51 91q25-10 50 0M51 111q25-10 50 0M51 131q25-10 50 0M137 91q25-10 50 0M137 111q25-10 50 0M137 131q25-10 50 0" fill="none" stroke="#70a895" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="68" cy="162" r="8" fill="#f4bf56"/><circle cx="169" cy="162" r="8" fill="#f4bf56"/>
+    <path d="M42 198q36-14 76 8 40-22 78-8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </div>
+ <div class="grade-panel" id="gradeChoices"><div class="section-title"><h2>از کدام پایه شروع می‌کنی؟</h2><p>پرسش‌ها و درس‌ها برای هر پایه جدا چیده شده‌اند.</p></div></div>
+ <div class="grade-grid">
+  <button class="grade-card" onclick="chooseGrade(7)"><span class="grade-num">هفتم</span><span class="grade-sub">حروف، اسم‌ها، پرسش‌ها و فعل ماضی</span><span class="grade-arrow">←</span></button>
+  <button class="grade-card" onclick="chooseGrade(8)"><span class="grade-num">هشتم</span><span class="grade-sub">مرور، فعل مضارع، آینده و ترجمه</span><span class="grade-arrow">←</span></button>
+  <button class="grade-card" onclick="chooseGrade(9)"><span class="grade-num">نهم</span><span class="grade-sub">امر و نهی، ترکیب‌ها و متن‌خوانی</span><span class="grade-arrow">←</span></button>
+ </div>
+</section>
+<section class="screen" id="homeScreen" hidden aria-labelledby="homeTitle">
+ <div class="page-head"><div><h1 id="homeTitle">مسیر یادگیری</h1><p id="homeSubtitle">پایهٔ هفتم</p></div><button class="back" onclick="showScreen('gradeScreen')">← تغییر پایه</button></div>
+ <div class="home-banner"><div><h1 id="homeGrade">پایهٔ هفتم</h1><p>یکی از دو مسیر را انتخاب کن و قدم‌به‌قدم جلو برو.</p></div><span class="grade-chip">آموزش + تمرین</span></div>
+ <div class="path-grid">
+  <button class="path-card" onclick="openVideos()"><span class="path-icon" aria-hidden="true">▶</span><span><h2>فیلم‌های آموزشی</h2><p>جست‌وجوی آموزش فارسی هر درس در یوتیوب و آپارات.</p></span><span class="go">←</span></button>
+  <button class="path-card" onclick="showScreen('levelsScreen')"><span class="path-icon" aria-hidden="true">؟</span><span><h2>چالش عربی</h2><p>سؤال تصویری، ترجمه، چهارگزینه‌ای و تشخیص فعل.</p></span><span class="go">←</span></button>
+ </div>
+ <div class="note">بخش فیلم‌ها لینک جست‌وجو به سایت‌ها می‌دهد؛ ویدئوها هنوز از پیش بازبینی و گزینش نشده‌اند.</div>
+</section>
+<section class="screen" id="videoScreen" hidden aria-labelledby="videoTitle">
+ <div class="page-head"><div><h1 id="videoTitle">فیلم‌های آموزشی</h1><p id="videoSubtitle">آموزش فارسی در دو بستر</p></div><button class="back" onclick="goHome()">بازگشت ←</button></div>
+ <div class="video-intro"><div><strong>درس عربی، به زبان فارسی</strong><p>برای هر عنوان، یکی از دو سایت را انتخاب کن.</p></div><span class="lesson-count" id="lessonCount">۱۷ درس</span></div>
+ <div class="lesson-grid" id="lessonGrid"></div>
+ <p class="caption">هر دکمه عبارت جست‌وجوی فارسیِ پایه و درس را در سایت مربوط باز می‌کند؛ برای لینک مستقیم می‌توان بعداً ویدئوهای تأییدشده را جایگزین کرد.</p>
+</section>
+<section class="screen" id="levelsScreen" hidden aria-labelledby="levelsTitle">
+ <div class="page-head"><div><h1 id="levelsTitle">سطح چالش</h1><p id="levelSubtitle">پایهٔ هفتم · سطح خودت را انتخاب کن</p></div><button class="back" onclick="goHome()">بازگشت ←</button></div>
+ <div class="level-grid">
+  <button class="level-card" onclick="startQuiz('آسان')"><em>۱</em><b>آسان</b><span>واژه‌ها و جمله‌های آشنا</span></button>
+  <button class="level-card" onclick="startQuiz('متوسط')"><em>۲</em><b>متوسط</b><span>ترجمه و تشخیص ساختار جمله</span></button>
+  <button class="level-card" onclick="startQuiz('سخت')"><em>۳</em><b>سخت</b><span>ترکیب چند نکته در یک پرسش</span></button>
+ </div>
+ <div class="note">هر دست سه پرسش دارد. پاسخ درست، توضیح کوتاه هم می‌گیرد؛ اینجا قرار نیست فعل‌ها را بی‌هدف صرف کنیم.</div>
+</section>
+<section class="screen" id="quizScreen" hidden aria-labelledby="questionText">
+ <div class="page-head"><div><h1>چالش عربی</h1><p id="quizSubtitle">پایهٔ هفتم · آسان</p></div><button class="back" onclick="showScreen('levelsScreen')">پایان چالش ←</button></div>
+ <div class="quiz-shell">
+  <div class="quiz-meta"><strong id="questionNumber">پرسش ۱ از ۳</strong><span id="scoreLive">درست: ۰</span></div>
+  <div class="progress" role="progressbar" aria-label="پیشرفت چالش"><span id="progressBar"></span></div>
+  <article class="question-card">
+   <span class="kind-tag" id="questionKind">ترجمه</span>
+   <p class="question-text" id="questionText"></p>
+   <div class="visual" id="visualBox" hidden aria-label="سرنخ تصویری"></div>
+   <div class="arabic-line" id="arabicLine" lang="ar"></div>
+   <div class="choices" id="choices"></div>
+   <div class="feedback" id="feedback" hidden role="status"></div>
+   <div class="quiz-controls"><button class="btn btn-outline" onclick="showScreen('levelsScreen')">خروج</button><button class="btn btn-green" id="nextButton" onclick="nextQuestion()" disabled>ثبت پاسخ</button></div>
+  </article>
+ </div>
+</section>
+<section class="screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+ <div class="result"><div class="result-mark" aria-hidden="true">✦</div><h2 id="resultTitle">پایان چالش!</h2><div class="score" id="finalScore">۰ از ۳</div><p id="resultMessage"></p><div class="result-actions"><button class="btn btn-primary" onclick="startQuiz(state.level)">دوباره تمرین کن</button><button class="btn btn-light" onclick="goHome()">بازگشت به پایه</button></div></div>
+</section>
+</main>
+<footer class="creator">سازنده: امیرعلی سعیدی</footer>
+</div>
+<script>
+'use strict';
+const BANK={"7":{"آسان":[{"kind":"تصویری","prompt":"با توجه به تصویر، واژهٔ عربیِ «گل» کدام است؟","arabic":"💐","choices":["وَرْدَةٌ","حَقيبَةٌ","نافِذَةٌ","مِفْتاحٌ"],"correct":0,"explanation":"وَرْدَةٌ یعنی گل.","visual":"💐"},{"kind":"ترجمه","prompt":"ترجمهٔ درست جمله را انتخاب کن.","arabic":"هٰذا أَبي.","choices":["این پدر من است.","این مادرم است.","او دوست من است.","این کتاب من است."],"correct":0,"explanation":"هٰذا برای اشاره به اسم مذکر نزدیک است و أَبي یعنی پدرم.","visual":""},{"kind":"واژه","prompt":"معنی واژهٔ پرسشی «مَنْ؟» چیست؟","arabic":"مَنْ؟","choices":["چه چیزی؟","کجا؟","چند؟","چه کسی؟"],"correct":3,"explanation":"مَنْ؟ برای پرسیدن دربارهٔ شخص است.","visual":""}],"متوسط":[{"kind":"ترجمه","prompt":"ترجمهٔ دقیق جمله کدام است؟","arabic":"هٰذِهِ طالِبَةٌ مُجْتَهِدَةٌ.","choices":["این دانش‌آموز دختر کوشاست.","این دانش‌آموز پسر کوشاست.","آن دو دختر کوشا هستند.","این معلم کوشاست."],"correct":0,"explanation":"هٰذِهِ و طالِبَةٌ مؤنث‌اند؛ مُجْتَهِدَةٌ یعنی کوشا.","visual":""},{"kind":"دستور","prompt":"کدام واژه در عربی مؤنث است؟","arabic":"یک گزینه را انتخاب کن.","choices":["جَبَلٌ","صَفٌّ","شَجَرَةٌ","وَلَدٌ"],"correct":2,"explanation":"شَجَرَةٌ مؤنث است و نشانهٔ رایج آن «ة» پایانی است.","visual":""},{"kind":"ترجمه","prompt":"ترجمهٔ درست کدام است؟","arabic":"هاتانِ وَرْدَتانِ.","choices":["این دو گل هستند.","این دو پسر هستند.","آن گل زیباست.","این‌ها سه گل هستند."],"correct":0,"explanation":"هاتانِ برای اشاره به دو اسم مؤنث به‌کار می‌رود؛ وَرْدَتانِ یعنی دو گل.","visual":""}],"سخت":[{"kind":"فعل ماضی","prompt":"فعل «ذَهَبْتُ» از چه نوعی است؟","arabic":"ذَهَبْتُ إِلَى السّوقِ.","choices":["ماضی","مضارع","امر","نهی"],"correct":0,"explanation":"ذَهَبْتُ یعنی «رفتم» و فعل ماضی است.","visual":""},{"kind":"ترجمه","prompt":"معنی جمله را انتخاب کن.","arabic":"قَرَأْتُ رِسالَةً.","choices":["نامه‌ای خواندم.","نامه‌ای می‌خوانم.","نامه‌ای بنویس.","نامه‌ای نخواندم."],"correct":0,"explanation":"قَرَأْتُ یعنی خواندم؛ پس جمله دربارهٔ گذشته است.","visual":""},{"kind":"کلمهٔ پرسشی","prompt":"پرسش «أَيْنَ الْبَيْتُ؟» یعنی چه؟","arabic":"أَيْنَ الْبَيْتُ؟","choices":["خانه کجاست؟","خانه چیست؟","چه کسی در خانه است؟","خانه چند اتاق دارد؟"],"correct":0,"explanation":"أَيْنَ یعنی کجا و الْبَيْتُ یعنی خانه.","visual":""}]},"8":{"آسان":[{"kind":"تصویری","prompt":"این دانش‌آموز کنار کتاب چه کاری انجام می‌دهد؟","arabic":"👩‍🎓 ✍️ 📖","choices":["تَکْتُبُ","تَفْتَحُ","تَشْرَبُ","تَجْلِسُ"],"correct":0,"explanation":"تَکْتُبُ یعنی می‌نویسد؛ تصویر نوشتن کنار کتاب را نشان می‌دهد.","visual":"👩‍🎓 ✍️ 📖"},{"kind":"ترجمه","prompt":"ترجمهٔ درست جمله کدام است؟","arabic":"أَنا أَکْتُبُ بِالْقَلَمِ.","choices":["من با قلم می‌نویسم.","من کتاب می‌خوانم.","تو با قلم می‌نویسی.","من با قلم نوشتم."],"correct":0,"explanation":"أَنا یعنی من؛ أَکْتُبُ فعل مضارع و به معنی می‌نویسم است.","visual":""},{"kind":"فعل مضارع","prompt":"در جمله فعل مضارع کدام است؟","arabic":"هِيَ تَحْفَظُ الدَّرْسَ.","choices":["هِيَ","تَحْفَظُ","الدَّرْسَ","هیچ‌کدام"],"correct":1,"explanation":"تَحْفَظُ یعنی حفظ می‌کند و فعل مضارع است.","visual":""}],"متوسط":[{"kind":"آینده","prompt":"«سَوفَ أَصيرُ طَبيباً» چه معنایی دارد؟","arabic":"سَوفَ أَصيرُ طَبيباً.","choices":["پزشک شدم.","پزشک هستم.","پزشک خواهم شد.","پزشک نشو."],"correct":2,"explanation":"سَوفَ همراه فعل مضارع، آینده را می‌رساند.","visual":""},{"kind":"فعل منفی","prompt":"ترجمهٔ «لا أَکْذِبُ» کدام است؟","arabic":"لا أَکْذِبُ.","choices":["دروغ نمی‌گویم.","دروغ نگفتم.","دروغ بگو.","دروغ خواهم گفت."],"correct":0,"explanation":"لا فعل مضارع را منفی می‌کند؛ أَکْذِبُ یعنی دروغ می‌گویم.","visual":""},{"kind":"فعل مضارع","prompt":"در جمله «هُم يَزْرَعونَ الْقَمْحَ»، فعل مضارع کدام است؟","arabic":"هُم يَزْرَعونَ الْقَمْحَ.","choices":["هُم","يَزْرَعونَ","الْقَمْحَ","هیچ‌کدام"],"correct":1,"explanation":"يَزْرَعونَ یعنی می‌کارند و فعل مضارع جمع است.","visual":""}],"سخت":[{"kind":"ترجمه","prompt":"ترجمهٔ درست جمله کدام است؟","arabic":"أَنا ذَهَبْتُ أَمْسِ وَأَنتَ سَتَذْهَبُ غَداً.","choices":["من دیروز رفتم و تو فردا خواهی رفت.","من فردا می‌روم و تو دیروز رفتی.","ما دیروز رفتیم و او فردا می‌رود.","من دیروز نرفتم و تو فردا نمی‌روی."],"correct":0,"explanation":"ذَهَبْتُ ماضیِ «رفتم» است؛ سَتَذْهَبُ آیندهٔ «خواهی رفت» است.","visual":""},{"kind":"ترجمه","prompt":"معنی عبارت را انتخاب کن.","arabic":"هُنَّ يَکْتُبْنَ.","choices":["آن‌ها (دختران) می‌نویسند.","آن‌ها (پسران) می‌نویسند.","آن دو دختر نوشتند.","شما دختران بنویسید."],"correct":0,"explanation":"هُنَّ برای جمع مؤنث است و يَکْتُبْنَ یعنی می‌نویسند.","visual":""},{"kind":"تشخیص فعل","prompt":"فعل «يَشْرَبونَ» از نظر زمان چه نوعی است؟","arabic":"الطُّلّابُ يَشْرَبونَ الْماءَ.","choices":["ماضی","مضارع","امر","نهی"],"correct":1,"explanation":"يَشْرَبونَ یعنی می‌نوشند و فعل مضارع جمع است.","visual":""}]},"9":{"آسان":[{"kind":"تصویری","prompt":"عبارت عربیِ «گذرگاه عابران پیاده» کدام است؟","arabic":"🚶‍♀️🚸","choices":["مَمَرُّ الْمُشاةِ","مَکْتَبَةُ الْمَدْرَسَةِ","مُخْتَبَرُ الْمَدْرَسَةِ","سَفينَةٌ حَرْبِيَّةٌ"],"correct":0,"explanation":"مَمَرُّ الْمُشاةِ یعنی گذرگاه عابران پیاده.","visual":"🚶‍♀️🚸"},{"kind":"فعل ماضی","prompt":"فعل ماضی را در جمله پیدا کن.","arabic":"رَجَعَ التِّلْميذُ مِنَ الْمَدْرَسَةِ.","choices":["رَجَعَ","التِّلْميذُ","مِنَ","الْمَدْرَسَةِ"],"correct":0,"explanation":"رَجَعَ یعنی برگشت و فعل ماضی است.","visual":""},{"kind":"ترجمه","prompt":"ترجمهٔ درست جمله کدام است؟","arabic":"اِسْمَعْ کَلامَ مُعَلِّمِکَ.","choices":["به سخن معلمت گوش بده.","سخن معلمت را شنیدی.","سخن معلمت را نمی‌شنوی.","معلمت را صدا کن."],"correct":0,"explanation":"اِسْمَعْ فعل امر است؛ یعنی گوش بده.","visual":""}],"متوسط":[{"kind":"فعل نهی","prompt":"«لا تَکْذِبْ» از چه نوع فعلی است؟","arabic":"لا تَکْذِبْ.","choices":["ماضی","مضارع مثبت","امر","نهی"],"correct":3,"explanation":"لا تَکْذِبْ یعنی دروغ نگو و فعل نهی است.","visual":""},{"kind":"ماضی استمراری","prompt":"ترجمهٔ «کانَ يَکْتُبُ» کدام است؟","arabic":"کانَ يَکْتُبُ.","choices":["نوشت.","می‌نوشت.","خواهد نوشت.","بنویس."],"correct":1,"explanation":"کانَ پیش از مضارع می‌آید و در این ساخت، «می‌نوشت» معنی می‌دهد.","visual":""},{"kind":"ترکیب اضافی","prompt":"معنی «مُخْتَبَرُ الْمَدْرَسَةِ» چیست؟","arabic":"مُخْتَبَرُ الْمَدْرَسَةِ","choices":["آزمایشگاه مدرسه","مدرسهٔ بزرگ","آزمایشگاه شیمیایی","دانش‌آموز مدرسه"],"correct":0,"explanation":"مُخْتَبَرُ یعنی آزمایشگاه و الْمَدْرَسَةِ یعنی مدرسه؛ ترکیب اضافی است.","visual":""}],"سخت":[{"kind":"فعل امر","prompt":"فعل امر را در جمله پیدا کن.","arabic":"يا طُلّابُ، اِبْحَثوا عَنِ الْجَوابِ.","choices":["يا","طُلّابُ","اِبْحَثوا","الْجَوابِ"],"correct":2,"explanation":"اِبْحَثوا یعنی جست‌وجو کنید و فعل امر جمع است.","visual":""},{"kind":"ساعت","prompt":"معنی «السّاعَةُ الْخامِسَةُ وَالرُّبْعُ» چیست؟","arabic":"السّاعَةُ الْخامِسَةُ وَالرُّبْعُ.","choices":["پنج و ربع","چهار و نیم","پنج و نیم","یک ربع به پنج"],"correct":0,"explanation":"الخامِسَةُ وَالرُّبْعُ یعنی ساعت پنج و پانزده دقیقه.","visual":""},{"kind":"وزن واژه","prompt":"واژهٔ «مَکْتوبٌ» بر وزن مَفْعول معمولاً چه معنایی دارد؟","arabic":"مَکْتوبٌ","choices":["نویسنده","نوشتن","نوشته‌شده","می‌نویسد"],"correct":2,"explanation":"وزن مَفْعول معمولاً معنای انجام‌شده را می‌رساند؛ مَکْتوبٌ یعنی نوشته‌شده.","visual":""}]}};
+const state={grade:7,level:'آسان',index:0,score:0,selected:-1,questions:[]};
+const faDigits='۰۱۲۳۴۵۶۷۸۹';
+function fa(n){return String(n).replace(/\d/g,d=>faDigits[d]);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+function gradeLabel(g=state.grade){return ({7:'هفتم',8:'هشتم',9:'نهم'})[g];}
+function chooseGrade(g){state.grade=g;document.getElementById('homeTitle').textContent='مسیر یادگیری';document.getElementById('homeSubtitle').textContent='پایهٔ '+gradeLabel();document.getElementById('homeGrade').textContent='پایهٔ '+gradeLabel();document.getElementById('levelSubtitle').textContent='پایهٔ '+gradeLabel()+' · سطح خودت را انتخاب کن';document.getElementById('videoSubtitle').textContent='پایهٔ '+gradeLabel()+' · آموزش فارسی در دو بستر';showScreen('homeScreen');}
+function goHome(){showScreen('homeScreen');}
+function openVideos(){const count=state.grade===7?17:10;document.getElementById('lessonCount').textContent=fa(count)+' درس';const grid=document.getElementById('lessonGrid');grid.replaceChildren();for(let n=1;n<=count;n++){const title=`آموزش فارسی کتاب عربی پایه ${state.grade} درس ${n}`;const card=document.createElement('article');card.className='lesson';const no=document.createElement('span');no.className='lesson-no';no.textContent=fa(n);const info=document.createElement('div');const h=document.createElement('h3');h.textContent='درس '+fa(n);const small=document.createElement('small');small.textContent='ویدئوی آموزشی فارسی';info.append(h,small);const links=document.createElement('div');links.className='sources';const yt=document.createElement('a');yt.className='source yt';yt.textContent='▶ یوتیوب';yt.target='_blank';yt.rel='noopener noreferrer';yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(title);const ap=document.createElement('a');ap.className='source ap';ap.textContent='▶ آپارات';ap.target='_blank';ap.rel='noopener noreferrer';ap.href='https://www.aparat.com/result/'+encodeURIComponent(title);links.append(yt,ap);card.append(no,info,links);grid.append(card);}showScreen('videoScreen');}
+function startQuiz(level){state.level=level;state.questions=BANK[String(state.grade)][level];state.index=0;state.score=0;state.selected=-1;document.getElementById('quizSubtitle').textContent='پایهٔ '+gradeLabel()+' · سطح '+level;showScreen('quizScreen');renderQuestion();}
+function renderQuestion(){const q=state.questions[state.index];state.selected=-1;document.getElementById('questionNumber').textContent='پرسش '+fa(state.index+1)+' از '+fa(state.questions.length);document.getElementById('scoreLive').textContent='درست: '+fa(state.score);document.getElementById('progressBar').style.width=((state.index/state.questions.length)*100)+'%';document.getElementById('questionKind').textContent=q.kind;document.getElementById('questionText').textContent=q.prompt;document.getElementById('arabicLine').textContent=q.arabic;document.getElementById('arabicLine').dir='rtl';const visual=document.getElementById('visualBox');visual.hidden=!q.visual;visual.textContent=q.visual||'';const choices=document.getElementById('choices');choices.replaceChildren();q.choices.forEach((text,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=fa(i+1)+' · '+text;b.addEventListener('click',()=>pickAnswer(i));choices.append(b);});const feedback=document.getElementById('feedback');feedback.hidden=true;feedback.textContent='';const next=document.getElementById('nextButton');next.disabled=true;next.textContent='ثبت پاسخ';}
+function pickAnswer(i){if(state.selected!==-1)return;state.selected=i;const q=state.questions[state.index];if(i===q.correct)state.score++;document.getElementById('scoreLive').textContent='درست: '+fa(state.score);document.querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');if(j===i&&i!==q.correct)b.classList.add('wrong');});const feedback=document.getElementById('feedback');feedback.textContent=(i===q.correct?'آفرین، درست بود. ':'پاسخ درست: '+q.choices[q.correct]+' — ')+q.explanation;feedback.hidden=false;const next=document.getElementById('nextButton');next.disabled=false;next.textContent=state.index===state.questions.length-1?'دیدن نتیجه':'پرسش بعدی';}
+function nextQuestion(){if(state.selected<0)return;if(state.index+1<state.questions.length){state.index++;renderQuestion();}else showResult();}
+function showResult(){document.getElementById('progressBar').style.width='100%';document.getElementById('finalScore').textContent=fa(state.score)+' از '+fa(state.questions.length);document.getElementById('resultMessage').textContent=state.score===state.questions.length?'همه را درست زدی؛ دمت گرم! یک سطح دیگر هم امتحان کن.':state.score>0?'خوب پیش رفتی؛ پاسخ‌های توضیح‌دار را مرور کن و دوباره تلاش کن.':'اشکالی نداره؛ نکته‌ها را بخوان و یک دور دیگر بازی کن.';try{const key='arabiyar-best-'+state.grade+'-'+state.level;const old=Number(localStorage.getItem(key)||0);if(state.score>old)localStorage.setItem(key,String(state.score));}catch(e){}showScreen('resultScreen');}
+</script>
+</body>
+</html>
